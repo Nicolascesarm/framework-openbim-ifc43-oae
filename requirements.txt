@@ -1,0 +1,8 @@
+# Dependencias efetivamente importadas/usadas pelo artefato final.
+# Versoes da execucao historica nao recuperadas: ESTE ARQUIVO NAO E UM LOCKFILE.
+# Ambiente historico recomendado: CPython 3.11 x64.
+ifcopenshell
+numpy
+trimesh
+shapely
+ifctester

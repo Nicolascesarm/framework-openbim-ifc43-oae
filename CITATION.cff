@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "Se utilizar este framework, cite a versão publicada do software e o TCC associado."
+type: software
+title: "Verificação de requisitos de informação para quantificação de Obras de Arte Especiais: um framework openBIM baseado em IFC 4.3"
+authors:
+  - family-names: "Leite"
+    given-names: "Nícolas César Marques"
+    affiliation: "Universidade de Brasília (UnB)"
+version: "1.0.0"
+abstract: >-
+  Código Python do experimento acadêmico de quantificação geométrica,
+  enriquecimento informacional IFC4X3_ADD2 e avaliação comparativa IDS
+  do modelo Viadotto Acerno. Versão do software candidato à release v1.0.0.
+keywords:
+  - openBIM
+  - IFC 4.3
+  - IDS
+  - bridge
+  - information requirements
+  - quantity takeoff
+# A data efetiva (date-released), URL pública e DOI não são conhecidos.
+# Completar somente depois da publicação da release.

@@ -1,0 +1,33 @@
+# MANIFESTO SHA-256 — candidato v1.0.0 (documentação MIT, titularidade pendente)
+# Gerado em 2026-12-02 a partir dos bytes dos arquivos do repositório.
+# Esta lista não inclui o próprio MANIFESTO_SHA256.txt, para evitar autorreferência.
+# A licença foi selecionada pelo usuário; confirmação de titularidade exigida antes da publicação pública.
+# IFC original de terceiros omitido: SHA-256 21fe8b26f0bb425aa250709005f795db06bfc98853a252d8dce97d58c2474e28
+# Modelo IFC enriquecido v1 local omitido: SHA-256 8bf3032deab63a22d33dc8a70e47e15fd9a407e7ed49c8514694d62979be284c
+# IFC enriquecido v2 histórico: não disponível.
+# Formato: caminho | bytes | SHA-256
+.gitignore | 434 | 08a19e96fe4d15439d2b077c75fd04516962e8be4caf1f834d1fd16c9afa3b29
+CITATION.cff | 889 | 88a12da2e035568cf6053136bc6015e4c981ff40d1b41e4d985c95ab8df1e668
+LICENSE | 1086 | bef717b899347a45d651bf1183c01790e2f66dc0dc840f75262e763c1ec55247
+README.md | 19728 | 27bc1e58dedf0328ff90a2f3b6f96b2ea9b379d6a1a24bddbdb97452239addbd
+codigo/framework_ifc43_viadotto_v2.py | 56903 | 7110db55eaf56ba4ebea65b271b68112deaa8030dc2e1fbea9d22284048194f2
+docs/ALTERACOES_PARA_PUBLICACAO.md | 3189 | 4036b4a3c5cdd011da2bf60f71ef919d171de097d113b0d8a70720475300141e
+docs/APENDICE_A_TCC.md | 3625 | 56788acc7c26b9248cf9c6527047d41b7133bd593ecb0f807d7d4aae09b8c2b2
+docs/DIREITOS_AUTORAIS_E_FONTES.md | 4214 | 5512d2181ab50da33bbaa815e041eade48ff65ee4dc883f4ecbb9a4a9ae3dfe6
+docs/METODOLOGIA_E_ESCOPO.md | 3930 | c28941511e3824fde66ed2be270d36724a104854a8b05a2609a3053bb23a5e81
+docs/PENDENCIAS_ANTES_PUBLICAR.md | 2437 | 8c93520abc73f1a5849255ac2d6212f909ac4b439766a66680172d090515e917
+docs/PUBLICAR_NO_GITHUB.md | 5113 | eef48932458b3ba41e28f9e3cbf63d61be8e0393029c5101b08aed615e3bb30c
+docs/REFERENCIA_ABNT.md | 1242 | e27d3f99fdba3a45f720a271f5267a347c9d5b3dbeb54a8d5d4f1eaf03db8cf0
+docs/RELATORIO_VERIFICACOES.md | 5642 | 434fce8315648c6811fb01e6c6f4c3970fc4b95b443cb1639b696cbb002dec63
+docs/REPRODUTIBILIDADE.md | 3589 | 33740ca9cebffcd3590a7f4b922feb455fc10e16c824b1b4e29369e2d373b676
+entrada/README.md | 1825 | 39adb487d8ac29be833a5bac90689655a9caf966c0b22a81bcb0021401b05a17
+ids/IDS_Viadotto_Acerno_Protocolo_Final_v4.ids | 9206 | f8bd69d6987f9ca4c73b4881e9b7a2d1acc7e58f59b76c3a341fa6d69287db29
+requirements.txt | 245 | 97f79d9f3fb4edd3a31784de8046b95eff91c868e7ba69396177a2653bac038a
+resultados/referencia_tcc_v2/README.md | 1502 | 455cc0230e1ca5366fe4406d076df94757531800d1a97c7c640f5493e7ba31ec
+resultados/referencia_tcc_v2/RESUMO_DERIVADO.json | 2037 | 08a008595eb94f272aed662e7db36a2cada4bf0686f4f8eeca0155c2ffe6d390
+resultados/referencia_tcc_v2/Viadotto_Acerno_Auditoria.csv | 18892 | e853443053c0744127c326e57309f04fab791e7f8c574ee403868f7693e19b34
+resultados/referencia_tcc_v2/Viadotto_Acerno_Quantitativos.csv | 74862 | 0782e87b8b74e57e5b527ef1bb2519643e8d87f4c12d54cd21faf49c15532e67
+resultados/referencia_tcc_v2/relatorios_ids/IDS_Enriquecido_v1.html | 108707 | f635c8c6770ab96bfff113650ef980be26c289a686d16808817c0cbc10c06d16
+resultados/referencia_tcc_v2/relatorios_ids/IDS_Enriquecido_v2.html | 101234 | 9ded6961e3d4c124cefa1c644def028c061a727f20333ac544345e6e6a44df70
+resultados/referencia_tcc_v2/relatorios_ids/IDS_Original.html | 115646 | 2d9a66a2e85659f89607834cfbe40ebefd50c80aedc4a7c374b7ce476a113884
+saida/README.md | 755 | 6ca82f0690828cc0726cb517b853ea72c8b0c26d16084a1eea44824ab3052b45

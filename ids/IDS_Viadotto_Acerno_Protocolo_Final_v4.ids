@@ -1,0 +1,155 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<ids:ids xmlns:ids="http://standards.buildingsmart.org/IDS" xmlns:xs="http://www.w3.org/2001/XMLSchema" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://standards.buildingsmart.org/IDS https://standards.buildingsmart.org/IDS/1.0/ids.xsd">
+  <ids:info>
+    <ids:title>IDS — Requisitos de informação para quantificação de OAE | Viadotto Acerno</ids:title>
+    <ids:copyright>Nícolas César Marques Leite / Universidade de Brasília (UnB)</ids:copyright>
+    <ids:version>4.0 — protocolo de avaliação congelado</ids:version>
+    <ids:description>Adaptação documentada do IDS original elaborado no usBIM.IDSeditor (v1.1). Preserva os requisitos de volume, superfície, área de lajes e armaduras; restringe o escopo de vigas e lajes à ponte estudada; corrige o mapeamento do diâmetro nominal para atributo oficial de IfcReinforcingBarType. Deve ser aplicado SEM ALTERAÇÕES ao IFC original e ao IFC enriquecido. A conformidade IDS não certifica precisão de volume, área de fôrmas nem massa estimada de aço.</ids:description>
+    <ids:author>nicolascesarm@gmail.com</ids:author>
+    <ids:date>2026-11-12</ids:date>
+    <ids:purpose>Verificação comparativa de conformidade informacional para a quantificação física de OAE, inclusive registro de deficiências remanescentes.</ids:purpose>
+    <ids:milestone>TCC — experimento antes/depois do enriquecimento IFC4X3_ADD2</ids:milestone>
+  </ids:info>
+  <ids:specifications>
+    <ids:specification name="E01 — Vigas principais da superestrutura" ifcVersion="IFC4X3_ADD2" identifier="SICRO-VIGAS-01" description="Requisitos geométricos oficiais IFC das vigas longitudinais: volume e superfície líquida." instructions="Aplicar a 76 vigas IfcBeam/GIRDER_SEGMENT contidas em IfcBridgePart/SUPERSTRUCTURE. NetSurfaceArea é a superfície geométrica líquida, NÃO a área efetiva de fôrmas.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCBEAM</ids:simpleValue>
+          </ids:name>
+          <ids:predefinedType>
+            <ids:simpleValue>GIRDER_SEGMENT</ids:simpleValue>
+          </ids:predefinedType>
+        </ids:entity>
+        <ids:partOf relation="IFCRELCONTAINEDINSPATIALSTRUCTURE">
+          <ids:entity>
+            <ids:name>
+              <ids:simpleValue>IFCBRIDGEPART</ids:simpleValue>
+            </ids:name>
+            <ids:predefinedType>
+              <ids:simpleValue>SUPERSTRUCTURE</ids:simpleValue>
+            </ids:predefinedType>
+          </ids:entity>
+        </ids:partOf>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property dataType="IFCVOLUMEMEASURE" cardinality="required" instructions="Volume líquido geométrico, calculado e registrado como quantidade IFC padronizada.">
+          <ids:propertySet>
+            <ids:simpleValue>Qto_BeamBaseQuantities</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>NetVolume</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:double">
+              <xs:minExclusive value="0"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+        <ids:property dataType="IFCAREAMEASURE" cardinality="required" instructions="Área superficial líquida geométrica do elemento (inclui faces de extremidade conforme definição IFC). Não substituir pela área de fôrmas.">
+          <ids:propertySet>
+            <ids:simpleValue>Qto_BeamBaseQuantities</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>NetSurfaceArea</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:double">
+              <xs:minExclusive value="0"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification name="E02 — Lajes estruturais do tabuleiro" ifcVersion="IFC4X3_ADD2" identifier="SICRO-LAJE-02" description="Requisitos geométricos oficiais IFC das lajes do tabuleiro: volume e área líquida." instructions="Aplicar às 19 lajes IfcSlab/FLOOR contidas em IfcBridgePart/DECK. ATENÇÃO: a buildingSMART define NetArea de lajes apenas quando prismáticas; a geometria variável das lajes deste estudo pode impedir atendimento tecnicamente justificável. Registrar essa limitação e não substituir por área de fôrmas.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCSLAB</ids:simpleValue>
+          </ids:name>
+          <ids:predefinedType>
+            <ids:simpleValue>FLOOR</ids:simpleValue>
+          </ids:predefinedType>
+        </ids:entity>
+        <ids:partOf relation="IFCRELCONTAINEDINSPATIALSTRUCTURE">
+          <ids:entity>
+            <ids:name>
+              <ids:simpleValue>IFCBRIDGEPART</ids:simpleValue>
+            </ids:name>
+            <ids:predefinedType>
+              <ids:simpleValue>DECK</ids:simpleValue>
+            </ids:predefinedType>
+          </ids:entity>
+        </ids:partOf>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property dataType="IFCVOLUMEMEASURE" cardinality="required" instructions="Volume líquido geométrico da laje; comparação antes e depois do enriquecimento.">
+          <ids:propertySet>
+            <ids:simpleValue>Qto_SlabBaseQuantities</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>NetVolume</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:double">
+              <xs:minExclusive value="0"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+        <ids:property dataType="IFCAREAMEASURE" cardinality="required" instructions="Requisito histórico de área da laje, preservado para análise crítica. Somente preencher se compatível com a definição IFC para elemento prismático.">
+          <ids:propertySet>
+            <ids:simpleValue>Qto_SlabBaseQuantities</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>NetArea</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:double">
+              <xs:minExclusive value="0"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification name="E03a — Armaduras individualizadas: comprimento" ifcVersion="IFC4X3_ADD2" identifier="SICRO-ACO-03-COMPRIMENTO" description="Primeira parte do requisito original de armaduras: existência de barras modeladas com comprimento em QTO oficial." instructions="A ausência de IfcReinforcingBar deve ser registrada como requisito de aplicabilidade obrigatória não atendido; a estimativa de aço por taxa não substitui comprimentos de barras modeladas.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCREINFORCINGBAR</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:property dataType="IFCLENGTHMEASURE" cardinality="required" instructions="Comprimento de armadura modelada em elemento IfcReinforcingBar, em QTO oficial.">
+          <ids:propertySet>
+            <ids:simpleValue>Qto_ReinforcingElementBaseQuantities</ids:simpleValue>
+          </ids:propertySet>
+          <ids:baseName>
+            <ids:simpleValue>Length</ids:simpleValue>
+          </ids:baseName>
+          <ids:value>
+            <xs:restriction base="xs:double">
+              <xs:minExclusive value="0"/>
+            </xs:restriction>
+          </ids:value>
+        </ids:property>
+      </ids:requirements>
+    </ids:specification>
+    <ids:specification name="E03b — Tipos de armadura: diâmetro nominal" ifcVersion="IFC4X3_ADD2" identifier="SICRO-ACO-03-DIAMETRO" description="Segunda parte do requisito original de armaduras: diâmetro nominal em atributo oficial do tipo de barra." instructions="Exige uso de IfcReinforcingBarType com atributo NominalDiameter preenchido. É convenção de entrega para o estudo; IFC também admite atributo na ocorrência, porém está depreciado. A inexistência de tipos deve ser registrada separadamente da ausência de ocorrências.">
+      <ids:applicability minOccurs="1" maxOccurs="unbounded">
+        <ids:entity>
+          <ids:name>
+            <ids:simpleValue>IFCREINFORCINGBARTYPE</ids:simpleValue>
+          </ids:name>
+        </ids:entity>
+      </ids:applicability>
+      <ids:requirements>
+        <ids:attribute cardinality="required" instructions="Diâmetro nominal definido no atributo padronizado IfcReinforcingBarType.NominalDiameter (IfcPositiveLengthMeasure).">
+          <ids:name>
+            <ids:simpleValue>NominalDiameter</ids:simpleValue>
+          </ids:name>
+        </ids:attribute>
+      </ids:requirements>
+    </ids:specification>
+  </ids:specifications>
+</ids:ids>

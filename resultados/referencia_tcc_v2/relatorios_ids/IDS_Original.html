@@ -1,0 +1,2105 @@
+<!--
+    IfcTester - IDS based model auditing
+    Copyright (C) 2022 Dion Moult <dion@thinkmoult.com>
+
+    This file is part of IfcTester.
+
+    IfcTester is free software: you can redistribute it and/or modify
+    it under the terms of the GNU Lesser General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    IfcTester is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU Lesser General Public License for more details.
+
+    You should have received a copy of the GNU Lesser General Public License
+    along with IfcTester.  If not, see <http://www.gnu.org/licenses/>.
+-->
+<!DOCTYPE html>
+<html lang=>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="foobaro">
+    <title></title>
+    <link href="https://fonts.googleapis.com/css?family=Comfortaa|Inconsolata|Open+Sans&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #97cc64;
+            --light-green: #b6cca1;
+            --red: #fb5a3e;
+            --light-red: #fbb4a8;
+        }
+        body { font-family: 'Arial', sans-serif; padding: 10px 40px; }
+        section { padding: 15px; border-radius: 5px; border: 1px solid #eee; margin-bottom: 15px; }
+        section>h2 { margin-top: 0px; }
+        span.time { color: #999; font-style: italic; float: right; }
+        span.step-time { float: right; color: #555; font-size: 0.8em; font-style: italic; }
+        span.item { padding: 5px; border-radius: 5px; margin-right: 5px; border: 1px solid #eee; }
+        span.item.pass, span.item.fail { color: #FFF; font-weight: bold; border: 0px; }
+        p.fail { background-color: #fb5a3e; padding: 5px; border-radius: 5px; color: #fff; }
+        p.unspecified { background-color: #994f00; padding: 5px; border-radius: 5px; color: #fff; }
+        p.skipped { background-color: #8b8d8f; padding: 5px; border-radius: 5px; color: #fff; }
+        p.description { background-color: #eee; border-radius: 5px; padding: 20px; margin-left: auto; margin-right: auto; display: inline-block; font-weight: bold;}
+        li { padding: 10px; font-family: monospace; border-radius: 5px; margin-bottom: 5px; }
+        li.pass { background-color: var(--light-green); color: #333; }
+        li.fail { background-color: var(--light-red); color: #900; }
+        li.unspecified { background-color: #ffd37f; color: #a30; }
+        li.skipped { background-color: #f5f5f5; color: #333; }
+        li p { margin-bottom: 0px; }
+        footer { color: #999; font-size: 0.8em; }
+        header { text-align: center; }
+        hr { margin: 20px; margin-left: 0px; margin-right: 0px;  border: none; border-top: 1px solid #ccc; }
+        summary { display: flex; cursor: pointer; }
+        summary::-webkit-details-marker { display: none; }
+        * {box-sizing:border-box}
+        .container { width: 100%; background-color: #ddd; border-radius: 5px}
+        .percent { text-align: left; padding-top: 5px; padding-left: 5px; padding-bottom: 5px; color: white; border-radius: 5px; white-space: nowrap; }
+        .pass { background-color: var(--green); }
+        .fail { background-color: var(--red); }
+        table { width: 100%; border-spacing: 0; border-radius: 5px; margin-top: 10px; }
+        th, td { padding: 5px; color: #000; }
+        table.pass { border-bottom: 2px solid var(--green); }
+        table.fail { border-bottom: 2px solid var(--red); }
+        table thead>tr { font-weight: bold; color: #000; }
+        table.pass tbody tr { border-bottom: 1px solid var(--green); }
+        table.fail tbody tr { border-bottom: 1px solid var(--red); }
+        tbody tr:nth-child(odd) { background-color: rgba(1, 1, 1, 0.05); }
+        tbody tr:nth-child(even) { background-color: rgba(1, 1, 1, 0.1); }
+        tbody tr:hover { background-color: rgba(0, 0, 0, 0); }
+        div.info { float: left; width: 30%; }
+        div.results { float: left; width: calc(70% - 20px); margin-left: 20px; padding: 20px; border-radius: 5px; background-color: #fafafa; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>IDS — Requisitos de informação para quantificação de OAE | Viadotto Acerno</h1>
+        <p><strong>2026-11-12 22:37:55</strong></p>
+    </header>
+    <h2>Summary</h2>
+    <div class="container">
+        <div class="fail percent" style="width: 0%;">0%</div>
+    </div>
+    <p>
+        <span class="item fail">Fail</span>
+        <span class="item">
+            Specifications passed: <strong>0</strong> / <strong>4</strong>
+        </span>
+        <span class="item">
+            Requirements passed: <strong>0</strong> / <strong>6</strong>
+        </span>
+        <span class="item">
+            Checks passed: <strong>0</strong> / <strong>190</strong>
+        </span>
+    </p>
+    <hr>
+    <section class="specification" style="clear: both; overflow: hidden;">
+        <div class="info">
+            <h2>E01 — Vigas principais da superestrutura</h2>
+            <p>Requisitos geométricos oficiais IFC das vigas longitudinais: volume e superfície líquida.</p>
+            <p><em>Aplicar a 76 vigas IfcBeam/GIRDER_SEGMENT contidas em IfcBridgePart/SUPERSTRUCTURE. NetSurfaceArea é a superfície geométrica líquida, NÃO a área efetiva de fôrmas.</em></p>
+
+            <div class="container">
+                <div class="
+                
+                fail
+                percent" style="width: 0%;">0%</div>
+            </div>
+            <p>
+                <span class="item fail">Required: Fail</span>
+                <span class="item">
+                    Checks passed: <strong>0</strong> / <strong>152</strong>
+                </span>
+                <span class="item">
+                    Elements passed: <strong>0</strong> / <strong>76</strong>
+                </span>
+            </p>
+        </div>
+        <div class="results">
+            <p>
+                <strong>Applicability</strong>
+            </p>
+            <ul>
+                <li>All IFCBEAM data of type GIRDER_SEGMENT</li>
+                <li>An element with an IFCRELCONTAINEDINSPATIALSTRUCTURE relationship with an IFCBRIDGEPART</li>
+            </ul>
+            <p>
+                <strong>Requirements</strong>
+            </p>
+            <ol>
+                <li class="fail">
+                    <details>
+                        <summary>
+                            NetVolume data shall be {&#x27;minExclusive&#x27;: &#x27;0&#x27;} and in the dataset Qto_BeamBaseQuantities
+                        </summary>
+                        <div class="instructions">
+                            <p>
+                                <strong>Instructions</strong>
+                            </p>
+                            Volume líquido geométrico, calculado e registrado como quantidade IFC padronizada.
+                        </div>
+ 
+                        <table class="fail">
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>PredefinedType</th>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Warning</th>
+                                    <th>GlobalId</th>
+                                    <th>Tag</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span01_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3a5bOby8DEFgL66hbAE89q</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span01_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2M9huahav0jOdj$eoOu3cD</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span01_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2wWMBS5_nE_Pdl1mVcKxzX</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span01_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>196fCzOvHCLP8gXt92G9v_</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span02_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2aJpG3SXXBXBVb17Z4OHUl</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span02_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0Fu4ZnNMP4mBWwiw4v$3L7</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span02_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3Birz86pv09hoDajjTvbwp</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span02_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0X7kuzWeX2MgfuOCzqHhCF</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span03_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0ZplxwXmHA1BrpjezrWMjH</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span03_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3khYPCFMP3Gu05uUpzJ$4_</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span03_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0lhomwxq52qOVeyydYz3kv</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span03_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0MmlSfey59Ev0$j7YWweSL</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span04_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3SIQVKjlb9OPDXv2evS9GW</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span04_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3jE4UwViPCxOVKZfO2rOyj</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span04_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0q9niEAwz54BZoh9Sd2JIQ</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span04_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2FnjODHT10DupQKUCyElmI</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span05_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3_CgR_xQv54wwcgOdS$ivF</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span05_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1LtXMNpADEmuXsIXv82Vgz</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span05_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0t3eLFexz2MP3Nazk66s4h</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span05_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3$qob6QQL2Yxi155I3XgeW</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span06_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1SQYh2TfPDWwTQKKJyQ0ZI</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span06_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0JCrMqOLT7w9Noai5K5vcG</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span06_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0aw9b49jPDcBQA8YKujB85</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span06_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3iH4JZ4b9BA9vsGPlEx$i8</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span07_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1EnzIsYIXAqu5ar4r8QZeo</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span07_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3Yc_reM3L0j84kiPEkRMm_</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span07_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>18tVqdQZX6sRdAyjcj9vs6</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span07_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0adzcJubzBifUXJOZJzpkG</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span08_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0st2NQGmP8TA0VgbFHk68W</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span08_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2j_BtJwSLAkhFvOW7yKWft</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span08_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2QvrnRC755$xlQXjTWwGPt</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span08_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>32wwvvtZf9sBadW2tYKAG_</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span09_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2hqvrUMpr0bPUtinlRQE0e</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span09_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3LSlI6hb51ausfyHdu7oBu</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span09_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>25tYjBG8bFhg7nLY5QZVUl</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span09_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3CQtCaeFrFewpUMjDkDmQL</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span10_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2gyrIo5AP6URdNv0qv4zhj</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span10_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0OxQ5bsL91_eSGH7lPy9H4</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span10_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>17TQD6GD940gEjIb8NUw2W</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span10_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>03Sz$HSTvBZwdxDO5oAfIn</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span11_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2dMojUatb9PgbglDPDhFdJ</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span11_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3wRaA4U6rEKfaqsRN$j0qH</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span11_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>17uBMEs2n9HAXl0zfelIaI</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span11_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>10KdUhq4v5I8Ul$50lCu4g</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span12_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2b117Mz7j8C9JHixRC1kz0</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span12_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2qhMCes5j7G8E0dvVl82NZ</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span12_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3FKyBq5Kn48BNGa1VgmPCW</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span12_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>26cYilnK1EluCTaybMG$qq</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span13_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1g1o8nxy55XxcNnnN0eIKm</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span13_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0q7kSVqTb2Lv2hPCqDgOEf</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span13_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2NDBIdchTBkhxl1qZaG5lA</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span13_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>38NF8otYzBQQ0Z067NLDu6</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span14_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1zJjblYer1_RdMZDLtUlu3</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span14_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>220uAioin0IOumItGn50Nh</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span14_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>14Oqg3kcn8yQT9EP$D_ujo</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span14_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3Yh_Sh93f04f7csAfOWlUP</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span15_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3V2vcHpQr27x2wZDJsRh4V</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span15_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2qrBKVKq5EBgWaE$Ah0OQS</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span15_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0k6J0XAjP2ugxrdTmyEjpq</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span15_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>16UuebHKz7mhbAtDaGSCVn</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span16_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2gYFF1KpD3Qh73UQxD6RJw</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span16_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3gPO4NgcDAWxG4$382Rua9</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span16_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0moZjT$5zDjgZcZZr8Yyc4</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span16_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1u2VFqeBr9lANm5_fTCoF_</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span17_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1m_zR5yh58RP2E2wBib4_x</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span17_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2bmvHr9x1AWgbaKO9K8qmi</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span17_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1eb9Fq6OfDZAZ227dy4frK</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span17_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2_ZtM685P0G9j4jprqB1vm</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span18_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3bBfP9w81FYeq8TbGKfbE_</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span18_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0OeScg64j0wvAX6EJMmpwp</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span18_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2gXWvWvy1CFf6$86aAdkan</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span18_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3K5B9my4HC0fCH9d0orUxr</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span19_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3SEawvspH4rhyfYtztz5Q8</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span19_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3ERX0mrCbBTB8JfcrwNRNI</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span19_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1ASJRZv5D2sROVh3_FBVUV</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span19_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3qrXE4kbP5wxE8Bh0T_ptE</td>
+                                    <td>None</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </li>
+                <li class="fail">
+                    <details>
+                        <summary>
+                            NetSurfaceArea data shall be {&#x27;minExclusive&#x27;: &#x27;0&#x27;} and in the dataset Qto_BeamBaseQuantities
+                        </summary>
+                        <div class="instructions">
+                            <p>
+                                <strong>Instructions</strong>
+                            </p>
+                            Área superficial líquida geométrica do elemento (inclui faces de extremidade conforme definição IFC). Não substituir pela área de fôrmas.
+                        </div>
+ 
+                        <table class="fail">
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>PredefinedType</th>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Warning</th>
+                                    <th>GlobalId</th>
+                                    <th>Tag</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span01_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3a5bOby8DEFgL66hbAE89q</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span01_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2M9huahav0jOdj$eoOu3cD</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span01_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2wWMBS5_nE_Pdl1mVcKxzX</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span01_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>196fCzOvHCLP8gXt92G9v_</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span02_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2aJpG3SXXBXBVb17Z4OHUl</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span02_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0Fu4ZnNMP4mBWwiw4v$3L7</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span02_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3Birz86pv09hoDajjTvbwp</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span02_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0X7kuzWeX2MgfuOCzqHhCF</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span03_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0ZplxwXmHA1BrpjezrWMjH</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span03_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3khYPCFMP3Gu05uUpzJ$4_</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span03_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0lhomwxq52qOVeyydYz3kv</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span03_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0MmlSfey59Ev0$j7YWweSL</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span04_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3SIQVKjlb9OPDXv2evS9GW</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span04_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3jE4UwViPCxOVKZfO2rOyj</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span04_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0q9niEAwz54BZoh9Sd2JIQ</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span04_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2FnjODHT10DupQKUCyElmI</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span05_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3_CgR_xQv54wwcgOdS$ivF</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span05_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1LtXMNpADEmuXsIXv82Vgz</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span05_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0t3eLFexz2MP3Nazk66s4h</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span05_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3$qob6QQL2Yxi155I3XgeW</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span06_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1SQYh2TfPDWwTQKKJyQ0ZI</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span06_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0JCrMqOLT7w9Noai5K5vcG</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span06_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0aw9b49jPDcBQA8YKujB85</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span06_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3iH4JZ4b9BA9vsGPlEx$i8</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span07_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1EnzIsYIXAqu5ar4r8QZeo</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span07_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3Yc_reM3L0j84kiPEkRMm_</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span07_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>18tVqdQZX6sRdAyjcj9vs6</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span07_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0adzcJubzBifUXJOZJzpkG</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span08_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0st2NQGmP8TA0VgbFHk68W</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span08_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2j_BtJwSLAkhFvOW7yKWft</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span08_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2QvrnRC755$xlQXjTWwGPt</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span08_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>32wwvvtZf9sBadW2tYKAG_</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span09_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2hqvrUMpr0bPUtinlRQE0e</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span09_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3LSlI6hb51ausfyHdu7oBu</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span09_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>25tYjBG8bFhg7nLY5QZVUl</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span09_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3CQtCaeFrFewpUMjDkDmQL</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span10_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2gyrIo5AP6URdNv0qv4zhj</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span10_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0OxQ5bsL91_eSGH7lPy9H4</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span10_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>17TQD6GD940gEjIb8NUw2W</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span10_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>03Sz$HSTvBZwdxDO5oAfIn</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span11_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2dMojUatb9PgbglDPDhFdJ</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span11_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3wRaA4U6rEKfaqsRN$j0qH</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span11_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>17uBMEs2n9HAXl0zfelIaI</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span11_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>10KdUhq4v5I8Ul$50lCu4g</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span12_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2b117Mz7j8C9JHixRC1kz0</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span12_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2qhMCes5j7G8E0dvVl82NZ</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span12_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3FKyBq5Kn48BNGa1VgmPCW</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span12_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>26cYilnK1EluCTaybMG$qq</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span13_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1g1o8nxy55XxcNnnN0eIKm</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span13_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0q7kSVqTb2Lv2hPCqDgOEf</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span13_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2NDBIdchTBkhxl1qZaG5lA</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span13_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>38NF8otYzBQQ0Z067NLDu6</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span14_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1zJjblYer1_RdMZDLtUlu3</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span14_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>220uAioin0IOumItGn50Nh</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span14_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>14Oqg3kcn8yQT9EP$D_ujo</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span14_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3Yh_Sh93f04f7csAfOWlUP</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span15_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3V2vcHpQr27x2wZDJsRh4V</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span15_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2qrBKVKq5EBgWaE$Ah0OQS</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span15_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0k6J0XAjP2ugxrdTmyEjpq</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span15_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>16UuebHKz7mhbAtDaGSCVn</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span16_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2gYFF1KpD3Qh73UQxD6RJw</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span16_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3gPO4NgcDAWxG4$382Rua9</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span16_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0moZjT$5zDjgZcZZr8Yyc4</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span16_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1u2VFqeBr9lANm5_fTCoF_</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span17_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1m_zR5yh58RP2E2wBib4_x</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span17_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2bmvHr9x1AWgbaKO9K8qmi</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span17_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1eb9Fq6OfDZAZ227dy4frK</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span17_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2_ZtM685P0G9j4jprqB1vm</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span18_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3bBfP9w81FYeq8TbGKfbE_</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span18_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0OeScg64j0wvAX6EJMmpwp</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span18_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2gXWvWvy1CFf6$86aAdkan</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span18_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3K5B9my4HC0fCH9d0orUxr</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span19_RC01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3SEawvspH4rhyfYtztz5Q8</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span19_RC02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3ERX0mrCbBTB8JfcrwNRNI</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span19_RC03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1ASJRZv5D2sROVh3_FBVUV</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcBeam</td>
+                                    <td>GIRDER_SEGMENT</td>
+                                    <td>Girder_Span19_RC04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3qrXE4kbP5wxE8Bh0T_ptE</td>
+                                    <td>None</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </li>
+            </ol>
+        </div>
+    </section>
+    <section class="specification" style="clear: both; overflow: hidden;">
+        <div class="info">
+            <h2>E02 — Lajes estruturais do tabuleiro</h2>
+            <p>Requisitos geométricos oficiais IFC das lajes do tabuleiro: volume e área líquida.</p>
+            <p><em>Aplicar às 19 lajes IfcSlab/FLOOR contidas em IfcBridgePart/DECK. ATENÇÃO: a buildingSMART define NetArea de lajes apenas quando prismáticas; a geometria variável das lajes deste estudo pode impedir atendimento tecnicamente justificável. Registrar essa limitação e não substituir por área de fôrmas.</em></p>
+
+            <div class="container">
+                <div class="
+                
+                fail
+                percent" style="width: 0%;">0%</div>
+            </div>
+            <p>
+                <span class="item fail">Required: Fail</span>
+                <span class="item">
+                    Checks passed: <strong>0</strong> / <strong>38</strong>
+                </span>
+                <span class="item">
+                    Elements passed: <strong>0</strong> / <strong>19</strong>
+                </span>
+            </p>
+        </div>
+        <div class="results">
+            <p>
+                <strong>Applicability</strong>
+            </p>
+            <ul>
+                <li>All IFCSLAB data of type FLOOR</li>
+                <li>An element with an IFCRELCONTAINEDINSPATIALSTRUCTURE relationship with an IFCBRIDGEPART</li>
+            </ul>
+            <p>
+                <strong>Requirements</strong>
+            </p>
+            <ol>
+                <li class="fail">
+                    <details>
+                        <summary>
+                            NetVolume data shall be {&#x27;minExclusive&#x27;: &#x27;0&#x27;} and in the dataset Qto_SlabBaseQuantities
+                        </summary>
+                        <div class="instructions">
+                            <p>
+                                <strong>Instructions</strong>
+                            </p>
+                            Volume líquido geométrico da laje; comparação antes e depois do enriquecimento.
+                        </div>
+ 
+                        <table class="fail">
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>PredefinedType</th>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Warning</th>
+                                    <th>GlobalId</th>
+                                    <th>Tag</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3BqI4i_V170Bw9hbVdpvqi</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2VJAj$zyv9D8wWTz1Xwqw0</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0kXbUXZWr488M7MbpHpdTX</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3$mHM6quLEo9vA3zVNJZ3J</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span05</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>33mqq8yaL57edJyVolmnOv</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span06</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2TUCS1VEr6AwlnfsOYMwpx</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span07</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1yemMKmuD3$Pe9UY33k3oy</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span08</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0nYMCsndH7NREW5$aq1ofL</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span09</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2f7qNfMu90DuJVB5mwbI3E</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span10</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0$Pb$P7rH3pwIzFv5oEu3a</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span11</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2DT$_w1B94Qgo$56Qlokhx</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span12</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0kqZChmQn33fdGcMi82Tp0</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span13</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2pzul7UXz7Rg6e9G2D64rs</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span14</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0bCb5GcQH9tPZNjwtq6DDP</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span15</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1xmn01uyv4bfMzp5KHFPv9</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span16</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1AJjyS2hn188QLa49wffjP</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span17</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2CSnjdiODCivW_hXmVOf4z</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span18</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1CMpqkURbAW8plMyWTfSQU</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span19</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0aipdJA_D6vhFqKrA9lutE</td>
+                                    <td>None</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </li>
+                <li class="fail">
+                    <details>
+                        <summary>
+                            NetArea data shall be {&#x27;minExclusive&#x27;: &#x27;0&#x27;} and in the dataset Qto_SlabBaseQuantities
+                        </summary>
+                        <div class="instructions">
+                            <p>
+                                <strong>Instructions</strong>
+                            </p>
+                            Requisito histórico de área da laje, preservado para análise crítica. Somente preencher se compatível com a definição IFC para elemento prismático.
+                        </div>
+ 
+                        <table class="fail">
+                            <thead>
+                                <tr>
+                                    <th>Class</th>
+                                    <th>PredefinedType</th>
+                                    <th>Name</th>
+                                    <th>Description</th>
+                                    <th>Warning</th>
+                                    <th>GlobalId</th>
+                                    <th>Tag</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span01</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3BqI4i_V170Bw9hbVdpvqi</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span02</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2VJAj$zyv9D8wWTz1Xwqw0</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span03</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0kXbUXZWr488M7MbpHpdTX</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span04</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>3$mHM6quLEo9vA3zVNJZ3J</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span05</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>33mqq8yaL57edJyVolmnOv</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span06</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2TUCS1VEr6AwlnfsOYMwpx</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span07</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1yemMKmuD3$Pe9UY33k3oy</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span08</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0nYMCsndH7NREW5$aq1ofL</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span09</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2f7qNfMu90DuJVB5mwbI3E</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span10</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0$Pb$P7rH3pwIzFv5oEu3a</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span11</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2DT$_w1B94Qgo$56Qlokhx</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span12</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0kqZChmQn33fdGcMi82Tp0</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span13</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2pzul7UXz7Rg6e9G2D64rs</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span14</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0bCb5GcQH9tPZNjwtq6DDP</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span15</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1xmn01uyv4bfMzp5KHFPv9</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span16</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1AJjyS2hn188QLa49wffjP</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span17</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>2CSnjdiODCivW_hXmVOf4z</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span18</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>1CMpqkURbAW8plMyWTfSQU</td>
+                                    <td>None</td>
+                                </tr>
+                                <tr>
+                                    <td>IfcSlab</td>
+                                    <td>FLOOR</td>
+                                    <td>RCSlab_Span19</td>
+                                    <td>None</td>
+                                    <td>The required property set does not exist</td>
+                                    <td>0aipdJA_D6vhFqKrA9lutE</td>
+                                    <td>None</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </details>
+                </li>
+            </ol>
+        </div>
+    </section>
+    <section class="specification" style="clear: both; overflow: hidden;">
+        <div class="info">
+            <h2>E03a — Armaduras individualizadas: comprimento</h2>
+            <p>Primeira parte do requisito original de armaduras: existência de barras modeladas com comprimento em QTO oficial.</p>
+            <p><em>A ausência de IfcReinforcingBar deve ser registrada como requisito de aplicabilidade obrigatória não atendido; a estimativa de aço por taxa não substitui comprimentos de barras modeladas.</em></p>
+
+            <div class="container">
+                <div class="
+                
+                fail
+                percent" style="width: 100%;">N/A%</div>
+            </div>
+            <p>
+                <span class="item fail">Required: Fail</span>
+                <span class="item">
+                    Checks passed: <strong>0</strong> / <strong>0</strong>
+                </span>
+                <span class="item">
+                    Elements passed: <strong>0</strong> / <strong>0</strong>
+                </span>
+            </p>
+        </div>
+        <div class="results">
+            <p>
+                <strong>Applicability</strong>
+            </p>
+            <ul>
+                <li>All IFCREINFORCINGBAR data</li>
+            </ul>
+            <p>
+                <strong>Requirements</strong>
+            </p>
+            <ol>
+                <li class="skipped">
+                    <details>
+                        <summary>
+                            Length data shall be {&#x27;minExclusive&#x27;: &#x27;0&#x27;} and in the dataset Qto_ReinforcingElementBaseQuantities
+                        </summary>
+                        <div class="instructions">
+                            <p>
+                                <strong>Instructions</strong>
+                            </p>
+                            Comprimento de armadura modelada em elemento IfcReinforcingBar, em QTO oficial.
+                        </div>
+ 
+                    </details>
+                </li>
+            </ol>
+        </div>
+    </section>
+    <section class="specification" style="clear: both; overflow: hidden;">
+        <div class="info">
+            <h2>E03b — Tipos de armadura: diâmetro nominal</h2>
+            <p>Segunda parte do requisito original de armaduras: diâmetro nominal em atributo oficial do tipo de barra.</p>
+            <p><em>Exige uso de IfcReinforcingBarType com atributo NominalDiameter preenchido. É convenção de entrega para o estudo; IFC também admite atributo na ocorrência, porém está depreciado. A inexistência de tipos deve ser registrada separadamente da ausência de ocorrências.</em></p>
+
+            <div class="container">
+                <div class="
+                
+                fail
+                percent" style="width: 100%;">N/A%</div>
+            </div>
+            <p>
+                <span class="item fail">Required: Fail</span>
+                <span class="item">
+                    Checks passed: <strong>0</strong> / <strong>0</strong>
+                </span>
+                <span class="item">
+                    Elements passed: <strong>0</strong> / <strong>0</strong>
+                </span>
+            </p>
+        </div>
+        <div class="results">
+            <p>
+                <strong>Applicability</strong>
+            </p>
+            <ul>
+                <li>All IFCREINFORCINGBARTYPE data</li>
+            </ul>
+            <p>
+                <strong>Requirements</strong>
+            </p>
+            <ol>
+                <li class="skipped">
+                    <details>
+                        <summary>
+                            The NominalDiameter shall be provided
+                        </summary>
+                        <div class="instructions">
+                            <p>
+                                <strong>Instructions</strong>
+                            </p>
+                            Diâmetro nominal definido no atributo padronizado IfcReinforcingBarType.NominalDiameter (IfcPositiveLengthMeasure).
+                        </div>
+ 
+                    </details>
+                </li>
+            </ol>
+        </div>
+    </section>
+    <hr>
+    <footer>
+        <p>
+            Report by the <a href="https://bonsaibim.org/">Bonsai</a> and <a href="http://ifcopenshell.org/">IfcOpenShell</a>.
+        </p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,17 @@
+# APÊNDICE A — DISPONIBILIZAÇÃO DO FRAMEWORK COMPUTACIONAL
+
+O framework computacional desenvolvido nesta pesquisa constitui o artefato responsável pelo processamento geométrico e pelo enriquecimento informacional dos elementos estruturais selecionados do modelo IFC 4.3 do Viadotto Acerno. Sua implementação foi realizada em linguagem Python, com utilização das bibliotecas IfcOpenShell, NumPy, Trimesh e Shapely, para leitura e manipulação do modelo, cálculo de quantitativos e registro de propriedades e quantidades padronizadas. A verificação de conformidade dos requisitos de informação foi conduzida separadamente por meio da ferramenta IfcTester, empregando a especificação Information Delivery Specification (IDS) adotada no experimento.
+
+O processamento foi aplicado a 95 elementos estruturais, compreendendo 76 vigas longitudinais e 19 lajes do tabuleiro. Nas vigas de seção constante e diretriz retilínea, a quantificação foi realizada por procedimento analítico; nas lajes, utilizou-se a reconstrução geométrica de malhas tridimensionais, com critérios de integridade e refinamento numérico. O enriquecimento incorporou 95 registros de `NetVolume`, 76 de `NetSurfaceArea` e três de `NetArea`, totalizando 174 quantidades padronizadas. A auditoria de persistência confirmou os registros dos 95 elementos, enquanto a comparação pelo mesmo IDS identificou evolução de zero para 174 verificações individuais atendidas, entre 190 contabilizadas, com três dos seis requisitos e uma das quatro especificações integralmente atendidos. Essas verificações não constituem, isoladamente, certificação da exatidão geométrica ou da adequação dos quantitativos à medição dos serviços do SICRO.
+
+Para fins de transparência metodológica e reprodutibilidade, o código-fonte correspondente à versão experimental final (`framework_ifc43_viadotto_v2.py`), a especificação IDS congelada (`IDS_Viadotto_Acerno_Protocolo_Final_v4.ids`), os arquivos de resultados e os relatórios de conformidade foram organizados em repositório de acesso público, acompanhados de documentação técnica. O README apresenta as dependências, a preparação do ambiente, os parâmetros utilizados, as instruções de execução e as limitações conhecidas. O código e o IDS são preservados sem modificações em relação aos artefatos empregados na avaliação.
+
+**Repositório:** https://github.com/[USUARIO_GITHUB]/[NOME_REPOSITORIO]
+
+**Versão de referência:** `v1.0.0` — release correspondente ao código experimental v2 e ao IDS v4, **a confirmar após publicação efetiva**.
+
+**Acesso à versão arquivada:** https://github.com/[USUARIO_GITHUB]/[NOME_REPOSITORIO]/releases/tag/v1.0.0
+
+O arquivo IFC original do Viadotto Acerno e a respectiva versão enriquecida não são redistribuídos no repositório enquanto não houver confirmação das condições de licenciamento do modelo de terceiros. A documentação indica a fonte pública identificada e o SHA-256 do arquivo original empregado no estudo, permitindo ao interessado conferir a correspondência dos dados de entrada. Os resultados disponibilizados representam as evidências da execução histórica, não sendo apresentados como quantidades executivas certificadas. A composição dos custos SICRO não é automatizada pelo framework.
+
+**Nota de preparação:** antes de inserir este apêndice na versão depositada do TCC, substituir os campos `[USUARIO_GITHUB]` e `[NOME_REPOSITORIO]` pelos dados reais do repositório e confirmar a existência da release `v1.0.0`. Remover esta nota editorial na versão final.

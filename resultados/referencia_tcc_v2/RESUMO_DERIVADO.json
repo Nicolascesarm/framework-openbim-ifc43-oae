@@ -1,0 +1,91 @@
+{
+  "natureza": "CONSOLIDACAO_DERIVADA_EM_2026-12-01_DOS_ARQUIVOS_HISTORICOS_NAO_E_O_RESUMO_ORIGINAL_DA_EXECUCAO",
+  "fonte_quantitativos": "Viadotto_Acerno_Quantitativos.csv",
+  "fonte_auditoria": "Viadotto_Acerno_Auditoria.csv",
+  "fonte_ids": "IDS_Viadotto_Acerno_Protocolo_Final_v4.ids",
+  "elementos": {
+    "vigas": 76,
+    "lajes": 19,
+    "total": 95
+  },
+  "volume_m3": {
+    "vigas": 2012.759837266424,
+    "lajes": 1889.2747159043724,
+    "total": 3902.0345531707962
+  },
+  "quantidades_ifc_registradas_por_tipo": {
+    "NetVolume": 95,
+    "NetSurfaceArea": 76,
+    "NetArea": 3
+  },
+  "quantidades_ifc_totais": 174,
+  "net_surface_area_vigas_m2": 21062.667191390996,
+  "net_area_lajes_elegiveis_m2": 938.6565536697358,
+  "estimativas_nao_executivas": {
+    "formas_convencional_m2": 24023.524025676325,
+    "formas_prelaje_m2": 18062.645047213995,
+    "aco_por_taxas_kg": 528626.9414984883
+  },
+  "auditoria_de_persistencia": {
+    "linhas": 95,
+    "status_resultado": {
+      "CONFORME_PERSISTENCIA": 95
+    },
+    "status_area": {
+      "CONFORME": 79,
+      "NAO_APLICAVEL": 16
+    }
+  },
+  "relatorios_ifctester_historicos": [
+    {
+      "arquivo": "IDS_Original.html",
+      "verificacoes": [
+        0,
+        190
+      ],
+      "requisitos": [
+        0,
+        6
+      ],
+      "especificacoes": [
+        0,
+        4
+      ]
+    },
+    {
+      "arquivo": "IDS_Enriquecido_v1.html",
+      "verificacoes": [
+        95,
+        190
+      ],
+      "requisitos": [
+        2,
+        6
+      ],
+      "especificacoes": [
+        0,
+        4
+      ]
+    },
+    {
+      "arquivo": "IDS_Enriquecido_v2.html",
+      "verificacoes": [
+        174,
+        190
+      ],
+      "requisitos": [
+        3,
+        6
+      ],
+      "especificacoes": [
+        1,
+        4
+      ]
+    }
+  ],
+  "observacoes": [
+    "Os relatórios HTML não foram regenerados nesta preparação.",
+    "O arquivo Viadotto_Acerno_Resumo.json da execução v2 não foi recuperado.",
+    "Não há modelo IFC enriquecido v2 recuperado."
+  ]
+}
