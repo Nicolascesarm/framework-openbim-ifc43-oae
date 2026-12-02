@@ -1,0 +1,29 @@
+# Ambientes e artefatos locais
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# IFC de terceiros e IFC enriquecido derivado (NÃO publicar sem autorização)
+*.ifc
+*.ifczip
+*.ifcZIP
+
+# Logs, outputs locais e arquivos compactados
+saida/*
+!saida/README.md
+entrada/*
+!entrada/README.md
+*.log
+*.tmp
+*.tmp.ifc
+*.zip
+
+# Relatórios auxiliares de ambientes locais
+pip-freeze*.txt
+ambiente_python.txt
